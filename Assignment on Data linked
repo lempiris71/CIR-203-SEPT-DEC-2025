@@ -1,0 +1,50 @@
+class DictLinkedList:
+    def __init__(self):
+        self.nodes = {}     # stores nodes as dictionary
+        self.head = None    # first node key
+
+    def insert_at_beginning(self, key, data):
+        self.nodes[key] = {"data": data, "next": self.head}
+        self.head = key
+
+    def insert_at_end(self, key, data):
+        self.nodes[key] = {"data": data, "next": None}
+
+        # If list empty
+        if self.head is None:
+            self.head = key
+            return
+
+        # Traverse to last node
+        current = self.head
+        while self.nodes[current]["next"] is not None:
+            current = self.nodes[current]["next"]
+
+        self.nodes[current]["next"] = key
+
+    def traverse(self):
+        current = self.head
+        while current is not None:
+            print(self.nodes[current]["data"], end=" → ")
+            current = self.nodes[current]["next"]
+        print("None")
+
+    def delete(self, key):
+        if self.head is None:
+            return
+        
+        # If deleting head
+        if self.head == key:
+            self.head = self.nodes[key]["next"]
+            del self.nodes[key]
+            return
+        
+        # Find previous node
+        current = self.head
+        while current is not None:
+            next_node = self.nodes[current]["next"]
+            if next_node == key:
+                self.nodes[current]["next"] = self.nodes[key]["next"]
+                del self.nodes[key]
+                return
+            current = next_node
